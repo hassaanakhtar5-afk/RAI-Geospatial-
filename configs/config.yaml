@@ -1,0 +1,66 @@
+data:
+  crs: "EPSG:32630"
+  resolution: 10
+  satellite_qa_threshold: 0.50
+  static_qa_threshold: 0.70
+  pca_variance_threshold: 0.999
+  k_anonymity: 5
+  anonymity_grid_size: 50
+  n_classes: 4
+  class_names: ["High Risk", "Moderate Risk", "Low Risk", "Negligible Risk"]
+  random_seeds: [42, 123, 256, 512, 1024]
+
+model:
+  noise_dim: 128
+  hidden_dim: 256
+  n_fc_layers: 3
+  leaky_relu_alpha: 0.2
+  dropout_rate: 0.3
+  learning_rate: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  max_epochs: 850
+  early_stop_tolerance: 0.005
+  early_stop_patience: 10
+  batch_size: 512
+
+privacy:
+  target_epsilon: 5.0
+  delta: 1.0e-5
+  clip_norm: 1.0
+  noise_multiplier: 1.1
+  rdp_order: 10
+
+fairness:
+  seod_lambda: 0.1
+  seod_target: 0.05
+  zpr_tau: 0.05
+
+feedback:
+  max_iterations: 10
+  convergence_threshold: 0.005
+  eta_initial: 0.1
+
+validation:
+  tstr_test_split: 0.30
+  rf_n_estimators: 500
+  rf_max_depth: 20
+  moran_permutations: 999
+  variogram_n_lags: 20
+  variogram_lag_size: 100.0
+
+explainability:
+  gwfa_bandwidth: 0.1
+  gwfa_min_samples: 30
+  csd_max_iter: 1000
+
+accountability:
+  output_dir: "outputs/accountability"
+
+paths:
+  data_dir: "data/raw"
+  processed_dir: "data/processed"
+  synthetic_dir: "outputs/synthetic"
+  models_dir: "outputs/models"
+  results_dir: "outputs/results"
+  figures_dir: "outputs/figures"
